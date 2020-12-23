@@ -9,23 +9,24 @@
 <img width="1481" alt="55" src="https://user-images.githubusercontent.com/50797734/102951887-8fbab480-44d6-11eb-9167-32173cad015c.PNG">
 על מנת שהדמות תזוז על השחקן ללחוץ על מקשי החצים (ימינה, שמאלה, למעלה, למטה).
 הסקריפט שאחראי על הפעולות הללו נקרא (Player2DControler) והקוד שבזכותו הדמות נעה לכל הכיווינים הינו:
-    protected Vector3 NewPosition()
-    {
-        //left movment limit 44.04
+
+      //left movment limit -66.55
         if (Input.GetKey(KeyCode.LeftArrow))
         {
+            double LeftLimitWall = -66.55;
             Vector3 move = transform.position + Vector3.left * Time.deltaTime * speed;
-            if (transform.position.x > -66.55 || move.x > -66.55)
+            if (transform.position.x > LeftLimitWall || move.x > LeftLimitWall)
                 return transform.position + Vector3.left * Time.deltaTime * speed;
             else
                 return transform.position;
         }
 
-        //right movment limit 169.3
+        //right movment limit 130.45
         else if (Input.GetKey(KeyCode.RightArrow))
         {
+            double LimitRightWall = 130.45;
             Vector3 move = transform.position + Vector3.right * Time.deltaTime * speed;
-            if (transform.position.x < 130.45 || move.x < 130.45)
+            if (transform.position.x < LimitRightWall || move.x < LimitRightWall)
                 return transform.position + Vector3.right * Time.deltaTime * speed;
             else
                 return transform.position;
@@ -34,32 +35,23 @@
         //down movment limit -5.3
         else if (Input.GetKey(KeyCode.DownArrow))
         {
+            double LimitBottom = -5.3;
             Vector3 move = transform.position + Vector3.down * Time.deltaTime * speed;
-            if (transform.position.y > -5.3 || move.y > -5.3)
+            if (transform.position.y > LimitBottom || move.y > LimitBottom)
                 return transform.position + Vector3.down * Time.deltaTime * speed;
             else
                 return transform.position;
         }
 
-        //up (not included jump function) movment limit -3.08
+        //up (not included jump function) movment limit -3.36
         else if (Input.GetKey(KeyCode.UpArrow))
         {
+            double LimitTop = -3.36;
             Vector3 move = transform.position + Vector3.up * Time.deltaTime * speed;
-            if (transform.position.y < -3.36 || move.y < -3.36)
+            if (transform.position.y < LimitTop || move.y < LimitTop)
                 return transform.position + Vector3.up * Time.deltaTime * speed;
 
-            /*//the palace place ,make him go up stairs
-            if (transform.position.x < -40.55 || transform.position.x > -62.55)
-            {
-                if (transform.position.y < 1)
-                    return transform.position + Vector3.up * Time.deltaTime * speed;
-                else
-                    return transform.position;
-            }*/
 
-            else
-                return transform.position;
-        }
 כאשר את ה-speed הגדרנו מבעוד מועד.
 כעת כפי שאפשר לראות בקוד ישנם גבולות שהגבולות הללו הם האזורים אותם הדמות לא יכולה לעבור במפה, פירושו שאם הדמות תגיע לאזורי האיקס או הואי שמייצגים את הגבולות היא תיתחם ולא תוכל לעבור אותם.
 <img width="1480" alt="56" src="https://user-images.githubusercontent.com/50797734/102952121-1374a100-44d7-11eb-872e-1b86fa6cc5e6.PNG">
@@ -68,27 +60,35 @@
 <img width="1474" alt="57" src="https://user-images.githubusercontent.com/50797734/102952225-5d5d8700-44d7-11eb-950e-fba7f803922a.PNG">
 על מנת לצאת מהמאפייה או כל מקום אחר אליו אתם נכנסים (פרט לאזור הטאבון שמה יוצאים על ידי עמידה ליד האוהל ולחיצה על כפתור ה-h( יש ללכת שמאלה עד לקצה המפה.
 הקוד שאחראי על החלק הזה הינו הקוד הבא:
-       //H key down -> getting into places
+       
+//H key down -> getting into places
+
+
         else if (Input.GetKeyDown(KeyCode.H) || Input.GetKey("h"))
 
         {
+            double rightEnternceLaFarmaBaginDistance = -15.55;
+            double leftEnternceLfarmaEndDistance = -13.55;
             Vector3 move = transform.position + Vector3.down;
-            if (transform.position.x < -13.55 && transform.position.x > -15.55)
+            if (transform.position.x < leftEnternceLfarmaEndDistance && transform.position.x > rightEnternceLaFarmaBaginDistance)
             {
                 SceneManager.LoadScene("LaFarma");
-                return transform.position + move; //ToDo Pass into ohter secne
+                return transform.position; //ToDo Pass into ohter secne
                 //Debug.Log("we are the chmpions");
             }
 
-            if (transform.position.x > 54.45 && transform.position.x < 58.45)
+            double rightEnternceGuessTasteaBaginDistance = 54.45;
+            double leftEnternceGuessTasteEndDistance = 58.45;
+            if (transform.position.x > rightEnternceGuessTasteaBaginDistance && transform.position.x < leftEnternceGuessTasteEndDistance)
             {
                 SceneManager.LoadScene("GuessTaste");
                 return transform.position;
                 //return transform.position + move; //ToDo Pass into ohter secne
             }
 
-
-            if (transform.position.x > 114.45)
+            //right now the shop is not ready yet so it sends you temporary to la farma
+            double PlusShopLimitEnternce = 114.45;
+            if (transform.position.x > PlusShopLimitEnternce)
             {
                 SceneManager.LoadScene("LaFarma");
                 return transform.position;
@@ -100,11 +100,14 @@
         
        
         }
+
 במידה וחשקה נפשכם לבקר באזור של המאפייה ולהתרשם מחלק המשימה בה, עליכם ללכת אל המאפיה, ללחוץ על מקש ה-H בכניסה לאוהל ובתוך האוהל ללחוץ על כפתור ה-a (זאת משום שבעתיד יופיעו אפשרויות בחירה מתוכן יוכל השחקן לבחור אחת ובהתאם לאות שנלחצה יתבע הליך מסוים).
 <img width="1522" alt="58" src="https://user-images.githubusercontent.com/50797734/102952443-d78e0b80-44d7-11eb-9d1b-ec0060044b79.PNG">
 על מנת לצאת מהאזור של המשימה על השחקן נכון לכרגע לגשת אל הכניסה לאוהל וללחוץ על H.
 הקוד השולט במעברים הללו נמצא בתוך הסקריפט "MovmentInGustus" והקוד אשר מפעיל את העניין הוא:
-        else if (Input.GetKeyDown(KeyCode.A) || Input.GetKey("a"))
+
+
+else if (Input.GetKeyDown(KeyCode.A) || Input.GetKey("a"))
         {
                 SceneManager.LoadScene("GuessTasteTabon");
                 return transform.position; //ToDo Pass into ohter secne
@@ -115,6 +118,8 @@
                 return transform.position;
             }
         }
+
+
 (פרט לקוד הנל יש גם את הקוד שדואג להליכה ,במקרה הזה הגבולות שונים בגלל שגודל הדמויות והתצוגה ישתנו בהתאם).
 
 #### לכידת מומיות
@@ -125,6 +130,9 @@
 כמו כן יצרנו כמה סקריפים: BandgaeHit סקריפט שבאמצעותו אנו מפעילים את הקווסט
 <img width="1486" alt="59" src="https://user-images.githubusercontent.com/50797734/102952811-a9f59200-44d8-11eb-8e1e-4b3960849875.PNG">
 על מנת לפתוח את הקווסט אנו נעזרים בפקודה:
+
+
+
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.tag=="Mummy")
@@ -133,8 +141,11 @@
         }
     }
 
+
 ואנו משתמשים גם בקוד ThrowBandget שאותו מלבישים על השחקן הראשי וזה הקוד שבאמצעותו בעצם אנו זורקים את הגליל חניטה על המומיה
 הקוד הינו:
+
+
     public GameObject Bandge;
     public float Speed = 0.3f;
     
@@ -156,8 +167,9 @@
 TargetMover <br/>
 BoundedAreaGraph<br/>
 Chaser שהיה אחראי על תזוזת המומיות שלנו אחרי המספר אפס.
-אחד החלקים העיקריים בקוד שלנו (כי הוא ארוך ונתייחס כרגע לתכלס) הוא הבדיקה האם node הבא שווה ערך ל-node הרצוי, מבחינת דיבאג התוצאה הייתה זהה, אך מבחינת היוינטי ההשוואה של האיקוולס הייתה הרבה הרבה יותר מדי מדויקת עד לכדי חישוב שלא יכולנו להגיע אליו (ממש על קשקש הכמה מספרים אחרי האפס שאותם מוסיף בדרך כלל היוניטי בכוחות עצמו) על כן על מנת לפתור את הבעיה הזו נעזרו ב-miscutil שיבאנו בעקיפין ליוניטי, מה שאפשר לנו להשתמש באופרטור ההשוואה "==" במקום ב"equals", כפי שניתן לראות מודגש בקוד מטה:
- 
+אחד החלקים העיקריים בקוד שלנו (כי הוא ארוך ונתייחס כרגע לתכלס) הוא הבדיקה האם node הבא שווה ערך ל-node הרצוי, מבחינת דיבאג התוצאה הייתה זהה, אך מבחינת היוינטי ההשוואה של האיקוולס הייתה הרבה הרבה יותר מדי מדויקת עד לכדי חישוב שלא יכולנו להגיע אליו (ממש על קשקש הכמה מספרים אחרי האפס שאותם מוסיף בדרך כלל היוניטי בכוחות עצמו) על כן על מנת לפתור את הבעיה הזו נעזרו ב-miscutil שיבאנו בעקיפין ליוניטי, מה שאפשר לנו להשתמש באופרטור ההשוואה "==" במקום ב"equals", כפי שניתן לראות מודגש בקוד מטה
+
+
 
 public class AStar
     {
@@ -320,6 +332,9 @@ public class AStar
                 return !(node1 == node2);
             }
         }
+
+
+
 אחרי שסידרנו את הדבר המוצג למעלה אצלנו ביוניטי הצלחנחו ליצור מצב שבו המומיה הלכה אחרי השחקן כפי שרצינו:
 <img width="1153" alt="60" src="https://user-images.githubusercontent.com/50797734/102953720-9fd49300-44da-11eb-8f08-bb42bccc7563.PNG">
 <img width="1201" alt="61" src="https://user-images.githubusercontent.com/50797734/102953718-9f3bfc80-44da-11eb-8f06-6b88799b5b13.PNG">
