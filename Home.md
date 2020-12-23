@@ -21,18 +21,18 @@
 עיזרו לו תוך כדי מסע בממלכה למצוא את הרכיבים עבור השיקוי שיעזור להפוך את המלך חזרה לאדם.
 
 ### תוכן עניינים
-[מה רואים?](https://github.com/PikaTeam/Numos/wiki/Display)<br/>
-[מה עושים?](https://github.com/PikaTeam/Numos/wiki/WeDo)<br/>
-[מה העצמים?](https://github.com/PikaTeam/Numos/wiki/Objects)<br/>
-[רכיבים דינאמיים](https://github.com/PikaTeam/Numos/wiki/Dynamic)<br/>
-[מה האפשרויות?](https://github.com/PikaTeam/Numos/wiki/Options)<br/>
-[מה העולם?](https://github.com/PikaTeam/Numos/wiki/World)<br/>
-[מה הסיפור?](https://github.com/PikaTeam/Numos/wiki/Story)<br/>
-[מה הדמויות?](https://github.com/PikaTeam/Numos/wiki/characters)<br/>
-[שלבים במשחק](https://github.com/PikaTeam/Numos/wiki/Levels)<br/>
-[איך משחקים?](https://github.com/PikaTeam/Numos/wiki/HowToPlay)<br/>
-[בעיות הן נתקלנו](https://github.com/PikaTeam/Numos/wiki/TheProb)<br/>
-[סקר שוק](https://github.com/PikaTeam/Numos/wiki/MarketReview)<br/>
+[מה רואים?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Display)<br/>
+[מה עושים?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/WeDo)<br/>
+[מה העצמים?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Objects)<br/>
+[רכיבים דינאמיים](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Dynamic)<br/>
+[מה האפשרויות?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Options)<br/>
+[מה העולם?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/World)<br/>
+[מה הסיפור?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Story)<br/>
+[מה הדמויות?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/characters)<br/>
+[שלבים במשחק](https://github.com/PikaTeam/NumosAlphaVersion/wiki/Levels)<br/>
+[איך משחקים?](https://github.com/PikaTeam/NumosAlphaVersion/wiki/HowToPlay)<br/>
+[בעיות הן נתקלנו](https://github.com/PikaTeam/NumosAlphaVersion/wiki/TheProb)<br/>
+[סקר שוק](https://github.com/PikaTeam/NumosAlphaVersion/wiki/MarketReview)<br/>
 
 
 </div>
