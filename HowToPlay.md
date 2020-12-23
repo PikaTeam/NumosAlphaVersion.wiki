@@ -10,46 +10,44 @@
 על מנת שהדמות תזוז על השחקן ללחוץ על מקשי החצים (ימינה, שמאלה, למעלה, למטה).
 הסקריפט שאחראי על הפעולות הללו נקרא (Player2DControler) והקוד שבזכותו הדמות נעה לכל הכיווינים הינו:
 
-      //left movment limit -66.55
+      protected Vector3 NewPosition()
+    {
+        //leftMovement
         if (Input.GetKey(KeyCode.LeftArrow))
         {
-            double LeftLimitWall = -66.55;
-            Vector3 move = transform.position + Vector3.left * Time.deltaTime * speed;
-            if (transform.position.x > LeftLimitWall || move.x > LeftLimitWall)
-                return transform.position + Vector3.left * Time.deltaTime * speed;
-            else
-                return transform.position;
+            return transform.position + Vector3.left * Time.deltaTime * speed;
         }
 
-        //right movment limit 130.45
+        //RightMovement
         else if (Input.GetKey(KeyCode.RightArrow))
         {
-            double LimitRightWall = 130.45;
-            Vector3 move = transform.position + Vector3.right * Time.deltaTime * speed;
-            if (transform.position.x < LimitRightWall || move.x < LimitRightWall)
-                return transform.position + Vector3.right * Time.deltaTime * speed;
-            else
-                return transform.position;
+            return transform.position + Vector3.right * Time.deltaTime * speed;
         }
 
-        //down movment limit -5.3
+        //DownMovement
         else if (Input.GetKey(KeyCode.DownArrow))
         {
-            double LimitBottom = -5.3;
-            Vector3 move = transform.position + Vector3.down * Time.deltaTime * speed;
-            if (transform.position.y > LimitBottom || move.y > LimitBottom)
-                return transform.position + Vector3.down * Time.deltaTime * speed;
-            else
-                return transform.position;
+            return transform.position + Vector3.down * Time.deltaTime * speed;
         }
 
-        //up (not included jump function) movment limit -3.36
+        //UpMovement
         else if (Input.GetKey(KeyCode.UpArrow))
         {
-            double LimitTop = -3.36;
-            Vector3 move = transform.position + Vector3.up * Time.deltaTime * speed;
-            if (transform.position.y < LimitTop || move.y < LimitTop)
-                return transform.position + Vector3.up * Time.deltaTime * speed;
+            return transform.position + Vector3.up * Time.deltaTime * speed;
+        }
+
+        else
+        {
+            return transform.position;
+        }
+
+דאגנו לכך שעל מנת ששחקן יוכל לצאת ממקום מסוים יופעל טריגר על הקיר שבו הוא נכנס (בדרך כלל קיר שמאל) שעליו ממומש סקריפט של החזרה חזרה למצרים. 
+כפי שמופיע מטה:
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        SceneManager.LoadScene("Egypte");
+    }
 
 
 כאשר את ה-speed הגדרנו מבעוד מועד.
@@ -59,48 +57,6 @@
 בעת הכניסה למאפיה השחקן לא יוצג (זאת בשל תקלה טכנית שבעקבותיה הגבולות מסך נתחמים ולא מציגים את התמונה המלאה שאנו רואים אצלנו ביוניטי) אל אך חשש ואל דאגה, לחצו על מקש ימינה לחיצה ארוכה והוא יופיע.
 <img width="1474" alt="57" src="https://user-images.githubusercontent.com/50797734/102952225-5d5d8700-44d7-11eb-950e-fba7f803922a.PNG">
 על מנת לצאת מהמאפייה או כל מקום אחר אליו אתם נכנסים (פרט לאזור הטאבון שמה יוצאים על ידי עמידה ליד האוהל ולחיצה על כפתור ה-h( יש ללכת שמאלה עד לקצה המפה.
-הקוד שאחראי על החלק הזה הינו הקוד הבא:
-       
-//H key down -> getting into places
-
-
-        else if (Input.GetKeyDown(KeyCode.H) || Input.GetKey("h"))
-
-        {
-            double rightEnternceLaFarmaBaginDistance = -15.55;
-            double leftEnternceLfarmaEndDistance = -13.55;
-            Vector3 move = transform.position + Vector3.down;
-            if (transform.position.x < leftEnternceLfarmaEndDistance && transform.position.x > rightEnternceLaFarmaBaginDistance)
-            {
-                SceneManager.LoadScene("LaFarma");
-                return transform.position; //ToDo Pass into ohter secne
-                //Debug.Log("we are the chmpions");
-            }
-
-            double rightEnternceGuessTasteaBaginDistance = 54.45;
-            double leftEnternceGuessTasteEndDistance = 58.45;
-            if (transform.position.x > rightEnternceGuessTasteaBaginDistance && transform.position.x < leftEnternceGuessTasteEndDistance)
-            {
-                SceneManager.LoadScene("GuessTaste");
-                return transform.position;
-                //return transform.position + move; //ToDo Pass into ohter secne
-            }
-
-            //right now the shop is not ready yet so it sends you temporary to la farma
-            double PlusShopLimitEnternce = 114.45;
-            if (transform.position.x > PlusShopLimitEnternce)
-            {
-                SceneManager.LoadScene("LaFarma");
-                return transform.position;
-                //return transform.position + move; //ToDo Pass into ohter secne
-            }
-
-            else
-                return transform.position;
-        
-       
-        }
-
 במידה וחשקה נפשכם לבקר באזור של המאפייה ולהתרשם מחלק המשימה בה, עליכם ללכת אל המאפיה, ללחוץ על מקש ה-H בכניסה לאוהל ובתוך האוהל ללחוץ על כפתור ה-a (זאת משום שבעתיד יופיעו אפשרויות בחירה מתוכן יוכל השחקן לבחור אחת ובהתאם לאות שנלחצה יתבע הליך מסוים).
 <img width="1522" alt="58" src="https://user-images.githubusercontent.com/50797734/102952443-d78e0b80-44d7-11eb-9d1b-ec0060044b79.PNG">
 על מנת לצאת מהאזור של המשימה על השחקן נכון לכרגע לגשת אל הכניסה לאוהל וללחוץ על H.
